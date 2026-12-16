@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">阿琴火雞肉飯</string>
+
+    <string-array name="table_number">
+        <item>1桌</item>
+        <item>2桌</item>
+        <item>3桌</item>
+        <item>4桌</item>
+        <item>5桌</item>
+        <item>6桌</item>
+        <item>7桌</item>
+        <item>8桌</item>
+        <item>9桌</item>
+        <item>10桌</item>
+    </string-array>
 </resources>

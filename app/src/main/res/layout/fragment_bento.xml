@@ -9,11 +9,10 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <!-- 第 1 項：火雞肉飯便當(大) -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/item_bg_1"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingVertical="8dp">
@@ -58,10 +57,10 @@
                 android:text="+" />
         </LinearLayout>
 
-        <!-- 第 2 項：火雞肉飯便當(小) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/item_bg_2"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingVertical="8dp">
@@ -106,10 +105,10 @@
                 android:text="+" />
         </LinearLayout>
 
-        <!-- 第 3 項：滷肉飯便當(大) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/item_bg_1"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingVertical="8dp">
@@ -154,10 +153,10 @@
                 android:text="+" />
         </LinearLayout>
 
-        <!-- 第 4 項：滷肉飯便當(小) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/item_bg_2"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingVertical="8dp">
@@ -202,8 +201,6 @@
                 android:text="+" />
         </LinearLayout>
 
-        <!-- 第 5 項：白飯便當 -->
-
         <TextView
             android:id="@+id/textView7"
             android:layout_width="match_parent"
@@ -216,6 +213,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/item_bg_1"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingVertical="8dp">

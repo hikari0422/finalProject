@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -34,27 +35,28 @@
                     android:layout_height="wrap_content"
                     android:text="65"
                     android:textSize="20sp" />
+
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_minus_1"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="-" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="miunsOrder"
+                app:srcCompat="@drawable/remove_24px" />
 
             <TextView
-                android:id="@+id/tv_qty_1"
+                android:id="@+id/orderCount"
                 android:layout_width="40dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="0"
                 android:textSize="20sp" />
 
-            <Button
-                android:id="@+id/btn_plus_1"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="+" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="addOrder"
+                app:srcCompat="@drawable/add_24px" />
         </LinearLayout>
 
         <LinearLayout
@@ -84,25 +86,26 @@
                     android:textSize="20sp" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_minus_2"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="-" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="miunsOrder"
+                app:srcCompat="@drawable/remove_24px" />
 
             <TextView
-                android:id="@+id/tv_qty_2"
+                android:id="@+id/orderCount"
                 android:layout_width="40dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="0"
                 android:textSize="20sp" />
 
-            <Button
-                android:id="@+id/btn_plus_2"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="+" />
+            <ImageButton
+                android:onClick="addOrder"
+                android:id="@+id/imageButton2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:srcCompat="@drawable/add_24px" />
         </LinearLayout>
 
         <LinearLayout
@@ -132,25 +135,25 @@
                     android:textSize="20sp" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_minus_3"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="-" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="miunsOrder"
+                app:srcCompat="@drawable/remove_24px" />
 
             <TextView
-                android:id="@+id/tv_qty_3"
+                android:id="@+id/orderCount"
                 android:layout_width="40dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="0"
                 android:textSize="20sp" />
 
-            <Button
-                android:id="@+id/btn_plus_3"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="+" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="addOrder"
+                app:srcCompat="@drawable/add_24px" />
         </LinearLayout>
 
         <LinearLayout
@@ -180,25 +183,25 @@
                     android:textSize="20sp" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_minus_4"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="-" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="miunsOrder"
+                app:srcCompat="@drawable/remove_24px" />
 
             <TextView
-                android:id="@+id/tv_qty_4"
+                android:id="@+id/orderCount"
                 android:layout_width="40dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="0"
                 android:textSize="20sp" />
 
-            <Button
-                android:id="@+id/btn_plus_4"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="+" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="addOrder"
+                app:srcCompat="@drawable/add_24px" />
         </LinearLayout>
 
         <TextView
@@ -237,25 +240,25 @@
                     android:textSize="20sp" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btn_minus_5"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="-" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="miunsOrder"
+                app:srcCompat="@drawable/remove_24px" />
 
             <TextView
-                android:id="@+id/tv_qty_5"
+                android:id="@+id/orderCount"
                 android:layout_width="40dp"
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="0"
                 android:textSize="20sp" />
 
-            <Button
-                android:id="@+id/btn_plus_5"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:text="+" />
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:onClick="addOrder"
+                app:srcCompat="@drawable/add_24px" />
 
         </LinearLayout>
 

@@ -1,13 +1,11 @@
 package com.my.finalproject;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Spinner;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Utils implements AdapterView.OnItemSelectedListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -15,20 +13,16 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         Spinner tableNumber = findViewById(R.id.tableNumber);
+        tableNumber.setOnItemSelectedListener(this);
+    }
+    public static String SelectTableNumber = "";
+    @Override
+    public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+        SelectTableNumber = adapterView.getItemAtPosition(i).toString();
     }
 
-    public void changePage(View v) {
-        Class<?> page = null;
+    @Override
+    public void onNothingSelected(AdapterView<?> adapterView) {
 
-        switch (v.getId()) {
-            case R.id.startOrder:
-                page = Menu.class;
-        }
-
-        if (page != null) {
-            Intent p = new Intent(this, page);
-            startActivity(p);
-        }
     }
-
 }

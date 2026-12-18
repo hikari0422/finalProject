@@ -2,20 +2,19 @@ package com.my.finalproject;
 
 import android.os.Bundle;
 import android.view.View;
-
-import androidx.appcompat.app.AppCompatActivity;
-
+import android.widget.TextView;
 import com.google.android.material.tabs.TabLayout;
 
-public class Menu extends AppCompatActivity implements TabLayout.OnTabSelectedListener {
+public class Menu extends Utils implements TabLayout.OnTabSelectedListener {
 
     View[] pages;
-
+    TextView menuTableNumber;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_menu);
 
+        menuTableNumber = findViewById(R.id.menuTableNumber);
         TabLayout tab = findViewById(R.id.tab_layout);
         pages = new View[] {
                 findViewById(R.id.page_bento),
@@ -27,6 +26,8 @@ public class Menu extends AppCompatActivity implements TabLayout.OnTabSelectedLi
         };
 
         tab.addOnTabSelectedListener(this);
+
+        menuTableNumber.setText("桌號：" + MainActivity.SelectTableNumber);
     }
 
     @Override

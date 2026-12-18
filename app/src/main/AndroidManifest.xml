@@ -21,6 +21,9 @@
         <activity android:name=".Menu"
             android:exported="false">
         </activity>
+        <activity android:name=".Cart"
+            android:exported="false">
+        </activity>
     </application>
 
 </manifest>

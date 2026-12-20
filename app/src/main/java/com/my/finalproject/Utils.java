@@ -18,6 +18,9 @@ public class Utils extends AppCompatActivity {
             case R.id.cart_btn:
                 page = Cart.class;
                 break;
+            case R.id.history:
+                page = History.class;
+                break;
         }
 
         if (page != null) {

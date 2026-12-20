@@ -24,6 +24,9 @@
         <activity android:name=".Cart"
             android:exported="false">
         </activity>
+        <activity android:name=".History"
+            android:exported="false">
+        </activity>
     </application>
 
 </manifest>

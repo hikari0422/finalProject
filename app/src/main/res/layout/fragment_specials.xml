@@ -25,12 +25,14 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/meal_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="涼拌小黃瓜"
                     android:textSize="22sp" />
 
                 <TextView
+                    android:id="@+id/price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="30"
@@ -74,12 +76,14 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/meal_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="涼拌海帶根"
                     android:textSize="22sp" />
 
                 <TextView
+                    android:id="@+id/price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="30"

@@ -1,12 +1,14 @@
 package com.my.finalproject;
 
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 import com.google.android.material.tabs.TabLayout;
 
 public class Menu extends Utils implements TabLayout.OnTabSelectedListener {
-
+    private DBHelper dbhelper;
+    private SQLiteDatabase sqlitedb;
     View[] pages;
     TextView menuTableNumber;
     @Override
@@ -28,6 +30,9 @@ public class Menu extends Utils implements TabLayout.OnTabSelectedListener {
         tab.addOnTabSelectedListener(this);
 
         menuTableNumber.setText("桌號：" + MainActivity.SelectTableNumber);
+
+        dbhelper = new DBHelper(this);
+        sqlitedb = dbhelper.getWritableDatabase();
     }
 
     @Override

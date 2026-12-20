@@ -26,12 +26,14 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/meal_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="火雞肉飯(大)"
                     android:textSize="22sp" />
 
                 <TextView
+                    android:id="@+id/price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="45"
@@ -75,12 +77,14 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/meal_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="火雞肉飯(小)"
                     android:textSize="22sp" />
 
                 <TextView
+                    android:id="@+id/price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="35"
@@ -124,12 +128,14 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/meal_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="滷肉飯(大)"
                     android:textSize="22sp" />
 
                 <TextView
+                    android:id="@+id/price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="45"
@@ -173,12 +179,14 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/meal_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="滷肉飯(小)"
                     android:textSize="22sp" />
 
                 <TextView
+                    android:id="@+id/price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="35"
@@ -222,12 +230,14 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/meal_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="白飯"
                     android:textSize="22sp" />
 
                 <TextView
+                    android:id="@+id/price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="25"

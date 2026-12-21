@@ -7,7 +7,12 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import org.w3c.dom.Text;
+
+import java.util.ArrayList;
+
 public class Utils extends AppCompatActivity {
+
     public void changePage(View v) {
         Class<?> page = null;
 
@@ -30,8 +35,11 @@ public class Utils extends AppCompatActivity {
     }
 
     public void addOrder(View v) {
+
         View r = (View) v.getParent();
+
         TextView oc = r.findViewById(R.id.orderCount);
+
         oc.setText(String.valueOf(Integer.parseInt(oc.getText().toString()) + 1));
     }
 
@@ -47,3 +55,4 @@ public class Utils extends AppCompatActivity {
         }
     }
 }
+

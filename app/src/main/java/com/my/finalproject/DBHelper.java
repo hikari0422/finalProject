@@ -17,6 +17,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase sqLiteDatabase) {
         sqLiteDatabase.execSQL(
                 "CREATE TABLE orders (" +
+                        //"id INTEGER PRIMARY KEY AUTOINCREMENT," +
                         "order_number INTEGER NOT NULL, " +
                         "date TEXT NOT NULL, " +
                         "time TEXT NOT NULL," +

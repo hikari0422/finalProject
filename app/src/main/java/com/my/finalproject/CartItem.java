@@ -47,4 +47,8 @@ public class CartItem {
     public int getCount() {
         return count;
     }
+
+    public void setCount(int num) {
+        this.count = num;
+    }
 }

@@ -6,11 +6,13 @@
         <entry key="..\:/Users/stust/AndroidStudioProjects/finalProject/app/src/main/res/layout/activity_main.xml" value="0.36614583333333334" />
         <entry key="..\:/Users/stust/AndroidStudioProjects/finalProject/app/src/main/res/layout/activity_menu.xml" value="0.36614583333333334" />
         <entry key="..\:/Users/stust/AndroidStudioProjects/finalProject/app/src/main/res/layout/fragment_bento.xml" value="0.36614583333333334" />
+        <entry key="..\:/Users/stust/Desktop/finalProject/app/src/main/res/layout/activity_cart.xml" value="0.36614583333333334" />
+        <entry key="..\:/Users/stust/Desktop/finalProject/app/src/main/res/layout/fragment_soup.xml" value="0.2046875" />
       </map>
     </option>
   </component>
   <component name="ExternalStorageConfigurationManager" enabled="true" />
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" project-jdk-name="jbr-11" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" project-jdk-name="11" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/build/classes" />
   </component>
   <component name="ProjectType">

@@ -49,6 +49,7 @@ public class Utils extends AppCompatActivity {
         for (CartItem i : orderList) {
             if (i.getMealName().equals(mealName)) {
                 i.setCount(orderCount);
+                return;
             }
         }
 

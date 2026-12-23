@@ -1,6 +1,7 @@
 package com.my.finalproject;
 
 import android.content.ContentValues;
+import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
@@ -99,12 +100,23 @@ public class Cart extends Utils {
                 db.insertOrThrow("orders", null, values);
             }
 
+//            db.setTransactionSuccessful();
+//            Utils.orderList.clear();
+//
+//            Toast.makeText(this, "訂單已送出（單號 #" + orderNumber + "）", Toast.LENGTH_LONG).show();
+//            getCartItems();
+//            finish();
+
             db.setTransactionSuccessful();
             Utils.orderList.clear();
 
             Toast.makeText(this, "訂單已送出（單號 #" + orderNumber + "）", Toast.LENGTH_LONG).show();
-            getCartItems();
+
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
             finish();
+
         } catch (Exception e) {
             Toast.makeText(this, "error: " + e.getMessage(), Toast.LENGTH_LONG).show();
         } finally {

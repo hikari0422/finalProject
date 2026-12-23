@@ -1,10 +1,144 @@
 package com.my.finalproject;
 
+import android.app.DatePickerDialog;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
 
 public class History extends Utils {
+
+    private LinearLayout historyContainer;
+    private DBHelper dbHelper;
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_history);
+
+        historyContainer = findViewById(R.id.historyContainer);
+        dbHelper = new DBHelper(this);
+
+        loadHistoryOrders();
+    }
+
+    private void loadHistoryOrders() {
+        historyContainer.removeAllViews();
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Map<Integer, StringBuilder> orderBlocks = new LinkedHashMap<>();
+        Map<Integer, Integer> orderTotals = new LinkedHashMap<>();
+
+        String sql = "SELECT order_number, date, time, meal_name, price, table_number, count FROM orders ORDER BY order_number DESC";
+
+        try (Cursor c = db.rawQuery(sql, null)) {
+            while (c.moveToNext()) {
+                int orderNumber = c.getInt(c.getColumnIndexOrThrow("order_number"));
+                String date = c.getString(c.getColumnIndexOrThrow("date"));
+                String time = c.getString(c.getColumnIndexOrThrow("time"));
+                String mealName = c.getString(c.getColumnIndexOrThrow("meal_name"));
+                int price = c.getInt(c.getColumnIndexOrThrow("price"));
+                int tableNumber = c.getInt(c.getColumnIndexOrThrow("table_number"));
+                int count = c.getInt(c.getColumnIndexOrThrow("count"));
+
+                int subtotal = price * count;
+
+                if (!orderBlocks.containsKey(orderNumber)) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(String.format(
+                            Locale.TAIWAN,
+                            "單號 #%d｜桌號：%d｜%s %s\n",
+                            orderNumber, tableNumber, date, time
+                    ));
+                    orderBlocks.put(orderNumber, sb);
+                    orderTotals.put(orderNumber, 0);
+                }
+
+                orderBlocks.get(orderNumber).append(String.format(
+                        Locale.TAIWAN,
+                        "  - %s x%d（$%d）",
+                        mealName, count, subtotal
+                )).append("\n");
+
+                orderTotals.put(orderNumber, orderTotals.get(orderNumber) + subtotal);
+            }
+        }
+
+        if (orderBlocks.isEmpty()) {
+            TextView emptyView = new TextView(this);
+            emptyView.setText("目前沒有歷史訂單");
+            emptyView.setTextSize(18f);
+            historyContainer.addView(emptyView);
+            return;
+        }
+
+        for (Map.Entry<Integer, StringBuilder> entry : orderBlocks.entrySet()) {
+            int orderNumber = entry.getKey();
+            String text = entry.getValue().toString() + "總計：$" + orderTotals.get(orderNumber);
+
+            TextView card = new TextView(this);
+            card.setText(text);
+            card.setTextSize(17f);
+            card.setPadding(24, 20, 24, 20);
+            card.setBackgroundColor(0x11000000);
+
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(0, 0, 0, 24);
+            card.setLayoutParams(params);
+
+            historyContainer.addView(card);
+        }
+    }
+
+    public void getDateRange(View v) {
+        Calendar cal = Calendar.getInstance();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.TAIWAN);
+
+        String endDate = sdf.format(cal.getTime());
+
+        switch (v.getId()) {
+            case R.id.todayHistory:
+                break;
+            case R.id.weekHistory:
+                cal.add(Calendar.DAY_OF_YEAR, -6);
+                break;
+            case R.id.monthHistory:
+                cal.add(Calendar.DAY_OF_YEAR, -29);
+                break;
+        }
+
+        String startDate = sdf.format(cal.getTime());
+
+    }
+
+    public void getCustomDateRange(View v) {
+        Calendar cal = Calendar.getInstance();
+
+        new DatePickerDialog(this, (view, y, m, d) -> {
+            String startDate = String.format(Locale.TAIWAN, "%04d-%02d-%02d", y, m + 1, d);
+
+            new DatePickerDialog(this, (view2, y2, m2, d2) -> {
+                String endDate = String.format(Locale.TAIWAN, "%04d-%02d-%02d", y2, m2 + 1, d2);
+
+                if (startDate.compareTo(endDate) > 0) {
+                    Toast.makeText(this, "開始日期不能晚於結束日期", Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                //loadHistoryOrders(startDate, endDate);
+            }, y, m, d).show();
+        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show();
     }
 }

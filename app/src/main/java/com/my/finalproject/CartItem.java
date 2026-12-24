@@ -9,7 +9,7 @@ public class CartItem {
     private int tableNumber;
     private int count;
 
-    public CartItem() {}
+//    public CartItem() {}
     public CartItem(int orderNumber, String date, String time, String mealName, int price, int tableNumber, int count){
         this.orderNumber = orderNumber;
         this.date = date;
@@ -20,17 +20,17 @@ public class CartItem {
         this.count = count;
     }
 
-    public int getOrderNumber() {
-        return orderNumber;
-    }
-
-    public String getDate() {
-        return date;
-    }
-
-    public String getTime() {
-        return time;
-    }
+//    public int getOrderNumber() {
+//        return orderNumber;
+//    }
+//
+//    public String getDate() {
+//        return date;
+//    }
+//
+//    public String getTime() {
+//        return time;
+//    }
 
     public String getMealName() {
         return mealName;
@@ -40,9 +40,9 @@ public class CartItem {
         return price;
     }
 
-    public int getTableNumber() {
-        return tableNumber;
-    }
+//    public int getTableNumber() {
+//        return tableNumber;
+//    }
 
     public int getCount() {
         return count;

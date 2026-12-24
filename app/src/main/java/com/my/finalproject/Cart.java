@@ -11,8 +11,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import org.w3c.dom.Text;
-
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -35,6 +33,7 @@ public class Cart extends Utils {
         cartItemsContainer = findViewById(R.id.cartItemsContainer);
         cartTotalPrice = findViewById(R.id.cartTotalPrice);
         btnSubmitOrder = findViewById(R.id.SubmitOrder);
+        btnSubmitOrder.setEnabled(false);
 
         cartTableNumber.setText("桌號：" + MainActivity.SelectTableNumber);
         getCartItems();
@@ -99,13 +98,6 @@ public class Cart extends Utils {
                 values.put("count", item.getCount());
                 db.insertOrThrow("orders", null, values);
             }
-
-//            db.setTransactionSuccessful();
-//            Utils.orderList.clear();
-//
-//            Toast.makeText(this, "訂單已送出（單號 #" + orderNumber + "）", Toast.LENGTH_LONG).show();
-//            getCartItems();
-//            finish();
 
             db.setTransactionSuccessful();
             Utils.orderList.clear();

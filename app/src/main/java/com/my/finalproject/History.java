@@ -9,13 +9,15 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
+
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
-public class History extends Utils {
+public class History extends AppCompatActivity {
 
     private LinearLayout historyContainer;
     private DBHelper dbHelper;
@@ -28,19 +30,30 @@ public class History extends Utils {
         historyContainer = findViewById(R.id.historyContainer);
         dbHelper = new DBHelper(this);
 
-        loadHistoryOrders();
+        loadHistoryOrders(null, null);
     }
 
-    private void loadHistoryOrders() {
+    private void loadHistoryOrders(String startDate, String endDate) {
         historyContainer.removeAllViews();
 
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         Map<Integer, StringBuilder> orderBlocks = new LinkedHashMap<>();
         Map<Integer, Integer> orderTotals = new LinkedHashMap<>();
 
-        String sql = "SELECT order_number, date, time, meal_name, price, table_number, count FROM orders ORDER BY order_number DESC";
+        String sql;
+        String[] args;
 
-        try (Cursor c = db.rawQuery(sql, null)) {
+        if (startDate != null && endDate != null) {
+            sql = "SELECT order_number, date, time, meal_name, price, table_number, count " +
+                    "FROM orders WHERE date BETWEEN ? AND ? ORDER BY order_number DESC";
+            args = new String[]{startDate, endDate};
+        } else {
+            sql = "SELECT order_number, date, time, meal_name, price, table_number, count " +
+                    "FROM orders ORDER BY order_number DESC";
+            args = null;
+        }
+
+        try (Cursor c = db.rawQuery(sql, args)) {
             while (c.moveToNext()) {
                 int orderNumber = c.getInt(c.getColumnIndexOrThrow("order_number"));
                 String date = c.getString(c.getColumnIndexOrThrow("date"));
@@ -75,7 +88,7 @@ public class History extends Utils {
 
         if (orderBlocks.isEmpty()) {
             TextView emptyView = new TextView(this);
-            emptyView.setText("目前沒有歷史訂單");
+            emptyView.setText("該日期區間沒有歷史訂單");
             emptyView.setTextSize(18f);
             historyContainer.addView(emptyView);
             return;
@@ -102,6 +115,7 @@ public class History extends Utils {
         }
     }
 
+
     public void getDateRange(View v) {
         Calendar cal = Calendar.getInstance();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.TAIWAN);
@@ -120,7 +134,7 @@ public class History extends Utils {
         }
 
         String startDate = sdf.format(cal.getTime());
-
+        loadHistoryOrders(startDate, endDate);
     }
 
     public void getCustomDateRange(View v) {
@@ -137,7 +151,7 @@ public class History extends Utils {
                     return;
                 }
 
-                //loadHistoryOrders(startDate, endDate);
+                loadHistoryOrders(startDate, endDate);
             }, y, m, d).show();
         }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show();
     }

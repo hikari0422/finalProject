@@ -182,7 +182,6 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="cart"
-            android:onClick="changePage"
             android:padding="10dp"
             android:scaleType="fitCenter"
             app:srcCompat="@drawable/shopping_cart_24px" />

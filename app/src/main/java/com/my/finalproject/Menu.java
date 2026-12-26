@@ -2,10 +2,14 @@ package com.my.finalproject;
 
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.google.android.material.tabs.TabLayout;
 
-public class Menu extends Utils implements TabLayout.OnTabSelectedListener {
+public class Menu extends AppCompatActivity implements TabLayout.OnTabSelectedListener {
     View[] pages;
     TextView menuTableNumber;
     @Override
@@ -27,6 +31,25 @@ public class Menu extends Utils implements TabLayout.OnTabSelectedListener {
         tab.addOnTabSelectedListener(this);
 
         menuTableNumber.setText("桌號：" + MainActivity.SelectTableNumber);
+
+        findViewById(R.id.cart_btn).setOnClickListener(v -> Utils.changePage(this, v));
+
+        for (View page : pages) {
+            bindButtons(page);
+        }
+    }
+
+    private void bindButtons(View v) {
+        if (v instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) v;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                bindButtons(group.getChildAt(i));
+            }
+        } else if (v.getId() == R.id.btn_add) {
+            v.setOnClickListener(Utils::addOrder);
+        } else if (v.getId() == R.id.btn_minus) {
+            v.setOnClickListener(Utils::miunsOrder);
+        }
     }
 
     @Override

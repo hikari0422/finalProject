@@ -16,6 +16,9 @@ public class MainActivity extends Utils implements AdapterView.OnItemSelectedLis
 
         Spinner tableNumber = findViewById(R.id.tableNumber);
         tableNumber.setOnItemSelectedListener(this);
+
+        findViewById(R.id.startOrder).setOnClickListener(v -> Utils.changePage(this, v));
+        findViewById(R.id.history).setOnClickListener(v -> Utils.changePage(this, v));
     }
     public static String SelectTableNumber = "";
     @Override

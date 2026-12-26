@@ -1,9 +1,16 @@
 buildscript {
+    def localProps = new Properties()
+    def localPropsFile = rootProject.file('local.properties')
+    if (localPropsFile.exists()) {
+        localProps.load(new FileInputStream(localPropsFile))
+    }
+    def agpVersion = localProps.getProperty('useNewAgp') == 'true' ? '7.3.1' : '7.0.4'
+
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.0.4'
+        classpath "com.android.tools.build:gradle:$agpVersion"
     }
 }

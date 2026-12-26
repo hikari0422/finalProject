@@ -42,7 +42,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="miunsOrder"
+                android:id="@+id/btn_minus"
                 app:srcCompat="@drawable/remove_24px" />
 
             <TextView
@@ -56,7 +56,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="addOrder"
+                android:id="@+id/btn_add"
                 app:srcCompat="@drawable/add_24px" />
         </LinearLayout>
 
@@ -92,7 +92,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="miunsOrder"
+                android:id="@+id/btn_minus"
                 app:srcCompat="@drawable/remove_24px" />
 
             <TextView
@@ -106,7 +106,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="addOrder"
+                android:id="@+id/btn_add"
                 app:srcCompat="@drawable/add_24px" />
         </LinearLayout>
 
@@ -142,7 +142,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="miunsOrder"
+                android:id="@+id/btn_minus"
                 app:srcCompat="@drawable/remove_24px" />
 
             <TextView
@@ -156,7 +156,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="addOrder"
+                android:id="@+id/btn_add"
                 app:srcCompat="@drawable/add_24px" />
         </LinearLayout>
 
@@ -192,7 +192,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="miunsOrder"
+                android:id="@+id/btn_minus"
                 app:srcCompat="@drawable/remove_24px" />
 
             <TextView
@@ -206,7 +206,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="addOrder"
+                android:id="@+id/btn_add"
                 app:srcCompat="@drawable/add_24px" />
         </LinearLayout>
 
@@ -242,7 +242,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="miunsOrder"
+                android:id="@+id/btn_minus"
                 app:srcCompat="@drawable/remove_24px" />
 
             <TextView
@@ -256,7 +256,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="addOrder"
+                android:id="@+id/btn_add"
                 app:srcCompat="@drawable/add_24px" />
 
         </LinearLayout>
@@ -293,7 +293,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="miunsOrder"
+                android:id="@+id/btn_minus"
                 app:srcCompat="@drawable/remove_24px" />
 
             <TextView
@@ -307,7 +307,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="addOrder"
+                android:id="@+id/btn_add"
                 app:srcCompat="@drawable/add_24px" />
 
         </LinearLayout>
@@ -344,7 +344,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="miunsOrder"
+                android:id="@+id/btn_minus"
                 app:srcCompat="@drawable/remove_24px" />
 
             <TextView
@@ -358,7 +358,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="addOrder"
+                android:id="@+id/btn_add"
                 app:srcCompat="@drawable/add_24px" />
 
         </LinearLayout>
@@ -395,7 +395,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="miunsOrder"
+                android:id="@+id/btn_minus"
                 app:srcCompat="@drawable/remove_24px" />
 
             <TextView
@@ -409,7 +409,7 @@
             <ImageButton
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="addOrder"
+                android:id="@+id/btn_add"
                 app:srcCompat="@drawable/add_24px" />
 
         </LinearLayout>

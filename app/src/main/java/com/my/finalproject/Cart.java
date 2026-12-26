@@ -11,11 +11,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-public class Cart extends Utils {
+public class Cart extends AppCompatActivity {
 
     LinearLayout cartItemsContainer;
     TextView cartTableNumber;
@@ -34,6 +36,7 @@ public class Cart extends Utils {
         cartTotalPrice = findViewById(R.id.cartTotalPrice);
         btnSubmitOrder = findViewById(R.id.SubmitOrder);
         btnSubmitOrder.setEnabled(false);
+        btnSubmitOrder.setOnClickListener(this::submitOrder);
 
         cartTableNumber.setText("桌號：" + MainActivity.SelectTableNumber);
         getCartItems();

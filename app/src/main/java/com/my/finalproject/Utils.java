@@ -1,5 +1,6 @@
 package com.my.finalproject;
 
+import android.content.Context;
 import android.content.Intent;
 import android.view.View;
 import android.widget.TextView;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 
 public class Utils extends AppCompatActivity {
 
-    public void changePage(View v) {
+    public static void changePage(Context c, View v) {
         Class<?> page = null;
 
         switch (v.getId()) {
@@ -26,14 +27,14 @@ public class Utils extends AppCompatActivity {
         }
 
         if (page != null) {
-            Intent p = new Intent(this, page);
-            startActivity(p);
+            Intent p = new Intent(c, page);
+            c.startActivity(p);
         }
     }
 
     public static ArrayList<CartItem> orderList = new ArrayList<>();
 
-    public void addOrder(View v) {
+    public static void addOrder(View v) {
         View r = (View) v.getParent();
 
         TextView oc = r.findViewById(R.id.orderCount);
@@ -56,7 +57,7 @@ public class Utils extends AppCompatActivity {
         orderList.add(new CartItem(0, "", "", mealName, price, 0, orderCount));
     }
 
-    public void miunsOrder(View v) {
+    public static void miunsOrder(View v) {
         View r = (View) v.getParent();
         TextView oc = r.findViewById(R.id.orderCount);
         TextView tvName = r.findViewById(R.id.meal_name);

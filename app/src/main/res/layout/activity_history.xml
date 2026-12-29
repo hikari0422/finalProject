@@ -19,48 +19,76 @@
         android:gravity="center_vertical">
 
         <Button
-            android:id="@+id/todayHistory"
+            android:id="@+id/allHistory"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
+            android:layout_marginEnd="2dp"
             android:layout_weight="1"
+            android:backgroundTint="@color/btn_color"
             android:maxLines="1"
             android:minWidth="0dp"
             android:onClick="getDateRange"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="0dp"
+            android:text="A" />
+
+        <Button
+            android:id="@+id/todayHistory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="2dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/btn_color"
+            android:maxLines="1"
+            android:minWidth="0dp"
+            android:onClick="getDateRange"
+            android:paddingHorizontal="0dp"
             android:text="D" />
 
         <Button
             android:id="@+id/weekHistory"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="4dp"
+            android:layout_marginHorizontal="2dp"
             android:layout_weight="1"
+            android:backgroundTint="@color/btn_color"
             android:maxLines="1"
             android:minWidth="0dp"
             android:onClick="getDateRange"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="0dp"
             android:text="W" />
 
         <Button
             android:id="@+id/monthHistory"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="4dp"
+            android:layout_marginHorizontal="2dp"
             android:layout_weight="1"
+            android:backgroundTint="@color/btn_color"
             android:maxLines="1"
             android:minWidth="0dp"
             android:onClick="getDateRange"
-            android:paddingHorizontal="8dp"
+            android:paddingHorizontal="0dp"
             android:text="M" />
 
         <Button
-            android:id="@+id/customHistory"
+            android:id="@+id/yearHistory"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_weight="1.6"
-            android:ellipsize="end"
+            android:layout_marginHorizontal="2dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/btn_color"
+            android:maxLines="1"
+            android:minWidth="0dp"
+            android:onClick="getDateRange"
+            android:paddingHorizontal="0dp"
+            android:text="Y" />
+
+        <Button
+            android:id="@+id/customHistory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:backgroundTint="@color/btn_color"
             android:maxLines="1"
             android:minWidth="0dp"
             android:onClick="getCustomDateRange"
@@ -69,6 +97,18 @@
     </LinearLayout>
 
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/dateRange"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="20sp" />
+    </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"

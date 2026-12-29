@@ -56,7 +56,7 @@ public class Utils extends AppCompatActivity {
         orderList.add(new CartItem(0, "", "", mealName, price, 0, orderCount));
     }
 
-    public void miunsOrder(View v) {
+    public void minusOrder(View v) {
         View r = (View) v.getParent();
         TextView oc = r.findViewById(R.id.orderCount);
         TextView tvName = r.findViewById(R.id.meal_name);
@@ -73,14 +73,12 @@ public class Utils extends AppCompatActivity {
 
         oc.setText(String.valueOf(newCount));
 
-        for (int i = 0; i < orderList.size(); i++) {
-            CartItem item = orderList.get(i);
-
-            if (item.getMealName().equals(name)) {
+        for (CartItem i : orderList) {
+            if (i.getMealName().equals(name)) {
                 if (newCount <= 0) {
                     orderList.remove(i);
                 } else {
-                    item.setCount(newCount);
+                    i.setCount(newCount);
                 }
                 return;
             }

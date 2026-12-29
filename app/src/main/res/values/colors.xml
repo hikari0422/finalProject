@@ -10,4 +10,5 @@
 
     <color name="item_bg_1">#86AFEB</color>
     <color name="item_bg_2">#EFE7DC</color>
+    <color name="btn_color">#5A9D5B</color>
 </resources>

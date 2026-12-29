@@ -53,6 +53,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="10dp"
+                android:backgroundTint="@color/btn_color"
                 android:onClick="changePage"
                 android:text="開始點餐" />
 
@@ -61,6 +62,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="10dp"
+                android:backgroundTint="@color/btn_color"
                 android:onClick="changePage"
                 android:text="歷史紀錄" />
 

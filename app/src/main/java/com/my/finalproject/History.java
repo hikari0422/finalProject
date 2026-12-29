@@ -22,6 +22,8 @@ public class History extends AppCompatActivity {
     private LinearLayout historyContainer;
     private DBHelper dbHelper;
 
+    TextView dateRange;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,6 +31,7 @@ public class History extends AppCompatActivity {
 
         historyContainer = findViewById(R.id.historyContainer);
         dbHelper = new DBHelper(this);
+        dateRange = findViewById(R.id.dateRange);
 
         loadHistoryOrders(null, null);
     }
@@ -122,19 +125,28 @@ public class History extends AppCompatActivity {
 
         String endDate = sdf.format(cal.getTime());
 
-        switch (v.getId()) {
-            case R.id.todayHistory:
-                break;
-            case R.id.weekHistory:
-                cal.add(Calendar.DAY_OF_YEAR, -6);
-                break;
-            case R.id.monthHistory:
-                cal.add(Calendar.DAY_OF_YEAR, -29);
-                break;
-        }
+        if (v.getId() == R.id.allHistory) {
+            loadHistoryOrders(null, null);
+            dateRange.setText("");
+        } else {
+            switch (v.getId()) {
+                case R.id.todayHistory:
+                    break;
+                case R.id.weekHistory:
+                    cal.add(Calendar.DAY_OF_YEAR, -6);
+                    break;
+                case R.id.monthHistory:
+                    cal.add(Calendar.MONTH, -1);
+                    break;
+                case R.id.yearHistory:
+                    cal.add(Calendar.YEAR, -1);
+                    break;
+            }
 
-        String startDate = sdf.format(cal.getTime());
-        loadHistoryOrders(startDate, endDate);
+            String startDate = sdf.format(cal.getTime());
+            loadHistoryOrders(startDate, endDate);
+            dateRange.setText(startDate + " ~ " + endDate);
+        }
     }
 
     public void getCustomDateRange(View v) {
@@ -152,6 +164,7 @@ public class History extends AppCompatActivity {
                 }
 
                 loadHistoryOrders(startDate, endDate);
+                dateRange.setText(startDate + " ~ " + endDate);
             }, y, m, d).show();
         }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show();
     }

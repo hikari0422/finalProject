@@ -73,12 +73,12 @@ public class Utils extends AppCompatActivity {
 
         oc.setText(String.valueOf(newCount));
 
-        for (CartItem i : orderList) {
-            if (i.getMealName().equals(name)) {
+        for (int i = 0; i < orderList.size(); i++) {
+            if (orderList.get(i).getMealName().equals(name)) {
                 if (newCount <= 0) {
                     orderList.remove(i);
                 } else {
-                    i.setCount(newCount);
+                    orderList.get(i).setCount(newCount);
                 }
                 return;
             }

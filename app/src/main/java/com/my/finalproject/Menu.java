@@ -3,6 +3,9 @@ package com.my.finalproject;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+
+import androidx.activity.OnBackPressedCallback;
+
 import com.google.android.material.tabs.TabLayout;
 
 public class Menu extends Utils implements TabLayout.OnTabSelectedListener {
@@ -27,6 +30,14 @@ public class Menu extends Utils implements TabLayout.OnTabSelectedListener {
         tab.addOnTabSelectedListener(this);
 
         menuTableNumber.setText("桌號：" + MainActivity.SelectTableNumber);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Utils.orderList.clear();
+                finish();
+            }
+        });
     }
 
     @Override

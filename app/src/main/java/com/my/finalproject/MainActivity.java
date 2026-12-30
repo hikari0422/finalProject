@@ -11,7 +11,6 @@ public class MainActivity extends Utils implements AdapterView.OnItemSelectedLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
         Spinner tableNumber = findViewById(R.id.tableNumber);
         tableNumber.setOnItemSelectedListener(this);
     }

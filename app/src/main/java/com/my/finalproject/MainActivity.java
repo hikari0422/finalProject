@@ -7,9 +7,15 @@ import android.widget.Spinner;
 
 public class MainActivity extends Utils implements AdapterView.OnItemSelectedListener {
 
+    DBHelper db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        db = new DBHelper(this);
+        db.getReadableDatabase();
+
         setContentView(R.layout.activity_main);
         Spinner tableNumber = findViewById(R.id.tableNumber);
         tableNumber.setOnItemSelectedListener(this);
